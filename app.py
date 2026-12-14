@@ -88,6 +88,17 @@ with st.container(key="kopf"):
     st.title("🌳 Huffman-Code und optimale Suchbäume – was die Entropie sagt und wo nicht")
 st.markdown(TX.INTRO_MARKDOWN)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/huffman-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Dieses Programm vergleicht zwei Bäume, die mit denselben Häufigkeiten arbeiten. Der erste ist ein Kürzelsystem: Häufig gebuchte Artikel bekommen kurze Codewörter, seltene lange, und das Huffman-Verfahren findet dafür die kürzeste mittlere Länge, wenn jedes Symbol einzeln kodiert wird. Als Maß dient die **Entropie**, gemessen in Bit. Der zweite Baum ist ein Suchbaum: Man läuft ihn Knoten für Knoten ab, und gezählt werden besuchte Knoten statt Bit. Deshalb gilt die Entropie dort nicht als Untergrenze, und die Experimente zeigen Fälle, in denen der beste Suchbaum darunter und darüber liegt. Außerdem vergleicht das Programm drei einfache Regeln zum Bau eines Suchbaums mit dem besten Baum. Alle Daten sind erfunden. Welche Regel gut baut, hängt von der Verteilung und der Anordnung der Häufigkeiten ab.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/huffman-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 hand_rows, hand_code, hand_ties = _hand()
 with st.expander("So funktioniert Huffman-Code und optimale Suchbäume", expanded=True):
     st.markdown(TX.HOW_MARKDOWN)
@@ -292,6 +303,30 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/huffman-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Wahrscheinlichkeiten $p_1, \dots, p_m$ (oder Zugriffswahrscheinlichkeiten für $n$ Schlüssel in fester Ordnung). Gesucht sind ein Präfixcode mit kleinster mittlerer Länge (Huffman) bzw. ein binärer Suchbaum mit kleinster erwarteter Zahl besuchter Knoten (Knuth).
+
+| Symbol | Bedeutung |
+|---|---|
+| $p_i$ | Wahrscheinlichkeit von Symbol bzw. Schlüssel $i$ (alle größer als 0, Summe 1) |
+| $m$, $n$ | Zahl der Symbole des Codes bzw. der Schlüssel des Suchbaums |
+| $\ell_i$ | Länge des Codeworts von Symbol $i$ in Bit |
+| $L$, $H$, $R$ | mittlere Länge, Entropie und Redundanz $R = L - H$, alle in Bit je Symbol |
+| $q$, $k$ | Wahrscheinlichkeit des seltenen von zwei Symbolen; Blocklänge |
+| $H(q)$ | Entropie der Quelle mit den Wahrscheinlichkeiten $q$ und $1 - q$, in Bit je Quellsymbol |
+| $L_k$, $R_k$ | mittlere Länge je Block und Redundanz je Quellsymbol des Blockcodes |
+| $d_i$ | Tiefe von Schlüssel $i$ im Suchbaum (Wurzel = 1), gleich der Zahl besuchter Knoten |
+| $e[i,j]$, $r$ | Kosten des besten Suchbaums auf den Schlüsseln $i..j$; $r$ ist die gewählte Wurzel |
+| $\mathrm{root}[i,j]$ | beste Wurzel auf $i..j$ |
+| $\ell$ in der Schranke der Kandidatenwurzeln | Länge des betrachteten Teilintervalls (Summationsindex, nicht die Codewortlänge $\ell_i$) |
+| $c[i,j]$, $w_t$, $s$ | alphabetischer Baum: Kosten des besten Baums auf den Blättern $i..j$, Gewicht von Blatt $t$, Trennstelle |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/huffman-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(TX.MATH_INTRO_MARKDOWN)
     st.markdown("**Entropie, mittlere Länge und Redundanz** (Einheit Bit je Symbol):")
     st.markdown(r"""$$H = -\sum_{i=1}^{m} p_i \log_2 p_i$$""")
@@ -300,7 +335,7 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown(r"""$$\sum_{i=1}^{m} 2^{-\ell_i} \le 1$$""")
     st.markdown(
         "Der Huffman-Code (Huffman 1952) verschmilzt stets die zwei leichtesten Knoten und minimiert $L$ unter allen Präfixcodes. Die Shannon-Längen "
-        r"$\lceil -\log_2 p_i \rceil$ erfüllen die Kraft-Ungleichung und haben $L < H + 1$; da Huffman nie schlechter ist, gilt"
+        r"$\lceil -\log_2 p_i \rceil$ erfüllen die Kraft-Ungleichung und haben $L < H + 1$; da Huffman nie schlechter ist, gilt $L < H + 1$ auch für ihn, und $H \le L$ folgt für jeden Präfixcode aus der Kraft- und der Gibbs-Ungleichung. Zusammen:"
     )
     st.markdown(r"""$$H \le L < H + 1$$""")
     st.markdown("**Blockcode** (zwei Symbole, Block aus $k$ Symbolen; einfache Herleitung, kein Literaturzitat): aus $L_k < kH + 1$ folgt")
@@ -311,7 +346,8 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown("**Knuth-DP** (Knuth 1971; Kosten $e[i,j]$ in besuchten Knoten, $e[i,i-1] = 0$):")
     st.markdown(r"""$$e[i,j] = \min_{r}\bigl(e[i,r-1] + e[r+1,j]\bigr) + \sum_{t=i}^{j} p_t$$""")
     st.markdown(r"""Die Wurzelmonotonie begrenzt die Kandidaten auf $\mathrm{root}[i,j-1] \le r \le \mathrm{root}[i+1,j]$. Daraus folgt die Schranke der Kandidatenwurzeln""")
-    st.markdown(r"""$$\sum_{\ell=2}^{n}(2n-\ell) \quad\text{gegen}\quad \frac{n(n+1)(n+2)}{6} \text{ im kubischen DP}$$""")
+    st.markdown(r"""$$\sum_{u=2}^{n}(2n-u) \quad\text{gegen}\quad \frac{n(n+1)(n+2)}{6} \text{ im kubischen DP}$$""")
+    st.markdown("Dabei ist $u$ die Länge des Teilintervalls (nicht zu verwechseln mit der Codewortlänge $\\ell_i$).")
     st.markdown(
         "**Untergrenze der Suchkosten (eigene Herleitung, nicht am Lehrbuch geprüft).** Der Suchweg zu Schlüssel $i$ (Zeichen $<$ oder $>$ je Knoten, am Ende $=$) ist ein Wort der Länge $d_i$ "
         "über dem Alphabet $\\{<, >, =\\}$; kein Wort ist Anfang eines anderen. Für diesen Präfixcode über drei Zeichen gilt die Kraft-Ungleichung"

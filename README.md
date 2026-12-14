@@ -2,11 +2,11 @@
 
 **[→ Demo live ausprobieren](https://sebastianhanisch-huffman-demo.streamlit.app/)** (Adresse `sebastianhanisch-huffman-demo`). Quellcode: [github.com/sebastianhanisch-net/huffman-demo](https://github.com/sebastianhanisch-net/huffman-demo).
 
-Stück der Bäume-Linie „Struktur und Suche“ in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Vehikel ist die Frage, was die **Entropie** über einen Baum sagt: Für einen **Präfixcode** (Huffman-Code) ist sie die Untergrenze der mittleren Codelänge, für einen **binären Suchbaum** nicht, weil dort in besuchten Knoten statt in Bit gezählt wird. Fünf Experimente und ein Absatz messen das an erfundenen Daten. Andere Demos dieser Reihe werden hier nur beim Namen genannt: `gruppentest-demo` hat ebenfalls eine Entropiegrenze, aber mit zwei Ausgängen je Messung statt drei je Knoten.
+Die Demo geht der Frage nach, was die **Entropie** über einen Baum sagt: Für einen **Präfixcode** (Huffman-Code) ist sie die Untergrenze der mittleren Codelänge, für einen **binären Suchbaum** nicht, weil dort in besuchten Knoten statt in Bit gezählt wird. Fünf Experimente und ein Absatz messen das an erfundenen Daten. Eine andere Demo wird hier nur beim Namen genannt: `gruppentest-demo` hat ebenfalls eine Entropiegrenze, aber mit zwei Ausgängen je Messung statt drei je Knoten.
 
 ## Warum dieses Problem
 
-Ein Lager kennt (erfunden), wie oft jeder Artikel gebucht wird. Wie wenige Bit braucht ein Code für die Artikelnummern, und wie wenige Vergleiche braucht ein Suchbaum, der eine Artikelnummer findet? Beides sind Bäume mit Gewichten an den Blättern bzw. Knoten, und beide kennen eine Entropie-Zahl, die verführt: **H ≤ L < H + 1** gilt für Huffman, aber das Optimum eines Suchbaums liegt bei den gemessenen Zipf-Exponenten s ≤ 2, bei gleichverteilten und bei Dirichlet-Gewichten unter H, bei sehr schiefen Gewichten (s = 3, 4) darüber. Die Demo zeigt, wo das Lehrbuchwissen gilt, wo es nur in einer anderen Einheit gilt und welche einfache Regel zum Bau eines Suchbaums wo gut ist.
+Ein Lager kennt (erfunden), wie oft jeder Artikel gebucht wird. Wie wenige Bit braucht ein Code für die Artikelnummern, und wie wenige Vergleiche braucht ein Suchbaum, der eine Artikelnummer findet? Beides sind Bäume mit Gewichten an den Blättern bzw. Knoten, und beide kennen eine Entropie-Zahl, die verführt: **H ≤ L < H + 1** gilt für Huffman, aber das Optimum eines Suchbaums liegt bei den gemessenen Zipf-Exponenten s ≤ 2 unter H, bei sehr schiefen Gewichten (s = 3, 4) darüber. Die Demo zeigt, wo das Lehrbuchwissen gilt, wo es nur in einer anderen Einheit gilt und welche einfache Regel zum Bau eines Suchbaums wo gut ist.
 
 ## Modell
 
@@ -28,7 +28,7 @@ Ein Lager kennt (erfunden), wie oft jeder Artikel gebucht wird. Wie wenige Bit b
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Werte mit dem Standard-Zufalls-Seed 35, wenn nicht anders genannt. Jede Zahl ist in `tests/test_claims.py` nachgerechnet. Die Einheit steht in jeder Zeile.
+Alle Werte mit dem Standard-Zufalls-Seed 35, wenn nicht anders genannt. `tests/test_claims.py` rechnet die Messwerte dieses Abschnitts neu und vergleicht sie mit dem Wortlaut; die Sammelprüfung am Ende der Datei erfasst nur Dezimalzahlen und Zahlen mit Tausenderpunkt, ganze Zahlen ohne Dezimalstellen (z. B. Ziehungszahlen) nicht. Die Einheit steht in jeder Zeile.
 
 | Frage | Befund |
 |---|---|
@@ -37,13 +37,13 @@ Alle Werte mit dem Standard-Zufalls-Seed 35, wenn nicht anders genannt. Jede Zah
 | Zweierpotenz | gleichverteilt, m = 16: R = 0 (alle Wahrscheinlichkeiten Zweierpotenzen) |
 | Gleichstandsregel am Handbeispiel (0,4; 0,2; 0,2; 0,1; 0,1) | beide Regeln L = 2,2; Längen (2, 2, 2, 3, 3) gegen (1, 2, 3, 4, 4); Varianz 0,16 gegen 1,36 |
 | Dirichlet-Stichprobe, 2000 Verteilungen (m = 3, 8, 32, 128) | R ≥ 1 in 0, R über p_max + 0,0861 in 0; größtes R = 0,8187 (m = 3). Zufalls-Seeds 0 bis 4: ebenfalls 0 und 0. Stichprobe, keine Suche nach engen Fällen |
-| Zwei Symbole, q = 0,1 (Bit je Quellsymbol) | R₆ = 0,00116, R₇ = 0,00535: Anstieg beim Übergang 6 → 7; Anstiege bei k = 6, 7, 9, 12, 13 (k ≤ 14) |
+| Zwei Symbole, q = 0,1 (Bit je Quellsymbol) | R₆ = 0,00116, R₇ = 0,00535: Anstieg beim Übergang 6 → 7; Anstiege beim Übergang k → k + 1 für k = 6, 7, 9, 12, 13 (k + 1 ≤ 14) |
 | Zwei Symbole, q = 0,0001 | R₁ = 0,99853, R₂ = 0,49868: ohne Blöcke geht fast das ganze Bit verloren |
 | Gesicherte Blockeigenschaften | R_k < 1/k für alle k ≤ 14 und R_2k ≤ R_k für alle k ≤ 7 (2k ≤ 14), jeweils für alle acht q der Auswahl |
-| Regeln, Zipf s = 1 zufällig, n = 63, 200 Ziehungen (Mehraufwand gegen das Optimum 3,656 Knoten) | voll +38,5 % (± 0,6), gewicht +16,2 % (± 0,5), gierig +10,6 % (± 0,4); gierig billiger als gewicht in 70,5 % der Ziehungen, Abstand 5,6 ± 0,7 Prozentpunkte |
+| Regeln, Zipf s = 1 zufällig, n = 63, 200 Ziehungen (Mehraufwand gegen das Optimum, das im Mittel 3,656 Knoten kostet) | voll +38,5 % (± 0,6), gewicht +16,2 % (± 0,5), gierig +10,6 % (± 0,4); gierig billiger als gewicht in 70,5 % der Ziehungen, Abstand 5,6 ± 0,7 Prozentpunkte |
 | Zipf s = 1 absteigend, n = 255 (eine Ziehung) | voll +30,8 %, gewicht +0,5 %, gierig +653,9 % |
 | Zipf s = 2 zufällig, n = 255, 60 Ziehungen | voll +282,1 %, gewicht +22,4 %, gierig +1,1 % |
-| Dirichlet, n = 255, 60 Ziehungen | voll +16,5 %, gewicht +9,9 %, gierig +24,2 % (gierig billiger als gewicht in 5,0 %) |
+| Dirichlet, n = 255, 60 Ziehungen | voll +16,5 %, gewicht +9,9 %, gierig +24,2 % (gierig billiger als gewicht in 5,0 % der Ziehungen) |
 | Gleichverteilt, n = 63 (2^6 − 1) | alle drei Regeln 0 % Mehraufwand |
 | n = 1023, eingefroren (Zufalls-Seed 8002), Zipf s = 1 absteigend | voll +35,8 %, gewicht +0,8 %, gierig +1915,1 % |
 | n = 1023, Zipf s = 1 zufällig, 10 Ziehungen | voll +58,5 % (± 1,5), gewicht +19,4 % (± 1,3), gierig +15,8 % (± 1,5); gierig billiger als gewicht in 80 % der Ziehungen |
@@ -60,13 +60,13 @@ Alle Werte mit dem Standard-Zufalls-Seed 35, wenn nicht anders genannt. Jede Zah
 
 ## Befunde und Korrekturen
 
-Abweichungen von der Planung, die vor dem Bau stand (alles neu gemessen, anderer Generator, Plattform Windows und Linux):
+Abweichungen von einer Vorab-Planung, die Erwartungen und Messwerte vor dem Bau der Demo festhielt (im Folgenden „der Plan“); alles wurde neu gemessen, mit anderem Generator, auf Windows und Linux:
 
 * **Experiment 5 des Plans entfällt als Experiment** und ist der Absatz „Preis der Ordnung“ (Entscheidung der Planung vor dem Bau; der Plan selbst sah noch ein Experiment vor). Die Experimente sind dadurch neu nummeriert: 1 Redundanz, 2 Zwei Symbole und Blöcke, 3 Welche Regel, 4 Entropie als Untergrenze, 5 Aufwand des Optimums.
 * **Schrittzahl bei n = 1023:** der Plan nannte 1.201.474 Kandidatenwurzeln, gemessen sind 1.201.475. Ursache: ab Python 3.12 summiert `sum()` kompensiert; hier laufen alle Summen von links nach rechts in einer Schleife, damit die Zahl auf jeder Python-Version gleich ist. Die Aussage „Faktor 149“ bleibt.
 * **Ziehungen sind kein Regler:** die Planung sah einen Regler für die Zahl der Ziehungen vor. Er wäre ohne Wirkung auf deterministische Zellen (Zipf absteigend: eine Ziehung genügt), darum sind die Ziehungen je n fest (15 → 300, 31 → 300, 63 → 200, 127 → 100, 255 → 60).
 * **„+28 %“ für die Regel „gewicht“ hatte 10 Ziehungen.** Der Plan nannte den Wert ohne Zelle; gemeint ist n = 1023, Zipf s = 2 zufällig, 10 Ziehungen. Neu gemessen (anderer Generator, Zufalls-Seed 8002): +27,3 % mit Standardfehler 5,9 Prozentpunkten, „gierig“ +1,1 %. Genannt wird darum die Zelle mit ihren Ziehungen und dem Fehler, dazu die Zeile mit 60 Ziehungen bei n = 255 (+22,4 %).
-* **Zipf s = 1 zufällig: „gierig“ liegt leicht vorn,** der Plan sagte „nicht für Zipf(1) zufällig“. Gemessen: billiger als „gewicht“ in 70,5 % der Ziehungen bei n = 63 (Abstand 5,6 ± 0,7 Prozentpunkte) und in 65,0 % bei n = 255 (Abstand 4,0 ± 1,1); bei n = 1023 (nur 10 Ziehungen) in 80 % mit einem Abstand von 3,6 Prozentpunkten bei Standardfehlern von rund 1,5: dort offen. Die Rangfolge ist eine Aussage je Verteilung und Anordnung: bei Zipf s = 1 absteigend ist „gewicht“ klar vorn und „gierig“ baut eine Kette (+653,9 % bei n = 255), bei Zipf s = 3 absteigend (n = 63) liegen „gewicht“ (+0,1 %) und „gierig“ (+2,7 %) beide nahe am Optimum, bei Dirichlet-Gewichten ist „gewicht“ ab n = 63 klar vorn (bei n = 31 nur knapp, bei n = 15 liegt „gierig“ vorn).
+* **Zipf s = 1 zufällig: „gierig“ liegt leicht vorn,** der Plan sagte „nicht für Zipf(1) zufällig“. Gemessen: billiger als „gewicht“ in 70,5 % der Ziehungen bei n = 63 (Abstand 5,6 ± 0,7 Prozentpunkte) und in 65,0 % bei n = 255 (Abstand 4,0 ± 1,1); bei n = 1023 (nur 10 Ziehungen) in 80 % mit einem Abstand von 3,6 Prozentpunkten bei Standardfehlern von rund 1,5: dort offen. Die Rangfolge ist eine Aussage je Verteilung und Anordnung: bei Zipf s = 1 absteigend ist „gewicht“ klar vorn und „gierig“ baut eine Kette (+653,9 % bei n = 255), bei Zipf s = 3 absteigend (n = 63) liegen „gewicht“ (+0,1 %) und „gierig“ (+2,7 %) beide nahe am Optimum, bei Dirichlet-Gewichten liegt „gewicht“ bei n = 127, 255 und 1023 vor „voll“ und „gierig“; für n = 15, 31 und 63 ist das hier nicht nachgerechnet.
 * **Entropie-Falle schärfer gefasst:** „Optimum über H ab Zipf s ≥ 3“ ist in jeder gemessenen Zelle nur ein Randeffekt (H < 1 Bit und Kosten ≥ 1), kein Befund über die Schiefe. Das echte Gegenbeispiel mit H über 1 Bit sind die zwei Handinstanzen (Tabelle oben). Die Kernbotschaft beginnt darum mit der Untergrenze max(1; H/log₂3); „Optimum 5,73 bei H = 7,51“ (n = 1023, Zipf s = 1 zufällig) steht nur als Beispiel dahinter.
 * **Gallager-Linie** p_max + 0,0861: der Plan zählte 0 von 8000 (R ≥ 1) und 0 von 8035 (Linie) in größeren Stichproben, hier sind es 2000 Ziehungen (500 je Symbolzahl), Ergebnis gleich: 0 und 0. Das ist eine Messlinie aus dem Gedächtnis (Lesestufe G) in einer Stichprobe, keine Suche nach engen Fällen und kein Beleg des Satzes.
 * **Absatz „Preis der Ordnung“:** der Plan nannte „zufällig +0,115“ (n = 64); neu gemessen +0,1204 ± 0,0047 mit anderem Generator, „wechsel“ +0,3312 (Plan 0,331). Der Fall „berg“ (+0,0347) ist ergänzt; „absteigend oder aufsteigend: 0“ gilt nur für die gemessenen Zellen (Zipf s = 1 und gleichverteilt), nicht für die Anordnung allgemein.
@@ -97,7 +97,7 @@ Die Suite hat 251 Tests (`pytest tests`).
 - **Kern gegen Handrechnung:** Huffman (0,40; 0,25; 0,15; 0,12; 0,08) in Brüchen (Längen 1, 2, 3, 4, 4, L = 2,15), Suchbaum (1; 1; 1; 3; 6; 8)/20 mit vier verschiedenen Kosten, (1; 3; 3; 1)/8 (Huffman 15/8, alphabetisch 2) (`tests/test_codes.py`, `tests/test_bst.py`, `tests/test_alphabetic.py`).
 - **Orakel:** Huffman gegen die Aufzählung aller Längenvektoren mit Kraft-Ungleichung (m ≤ 6); Suchbaum gegen die Aufzählung aller binären Suchbäume (n ≤ 8, Catalan-Zahlen) in exakten Brüchen; die drei Regeln gegen eine langsame Suche; alphabetischer Baum gegen die Aufzählung (n ≤ 8) (`tests/test_oracle_huffman.py`, `tests/test_oracle_suchbaum.py`, `tests/test_alphabetic.py`).
 - **Verdikte** an von Hand gesetzten Werten, jeder Zweig und jede genannte Zahl (`tests/test_verdicts.py`); Randfälle m = 1, n = 1, n = 2, p = 0, Gleichstände (`tests/test_edge_cases.py`).
-- **Zahlen dieser README:** `tests/test_claims.py` rechnet jede Zahl neu, die eingefrorenen Tabellen werden mit `tools/huf_make_tables.py --check` neu berechnet und verglichen.
+- **Zahlen dieser README:** `tests/test_claims.py` rechnet die Messwerte der Befunde neu (Dezimalzahlen und Zahlen mit Tausenderpunkt zusätzlich per Sammelprüfung auf ihr Vorkommen in der Testdatei), die eingefrorenen Tabellen werden mit `tools/huf_make_tables.py --check` neu berechnet und verglichen.
 - **Presets und Layout:** vollständig, innerhalb der Reglergrenzen, jeder Regler in `SETTING_SPECS`, Schnellstart oben in der Seitenleiste, jede Änderung hebt die Markierung auf (`tests/test_presets.py`, `tests/test_layout.py`).
 - **Oberfläche:** AppTest-Rauchtest (jeder Button, jeder Regler an den Grenzen, jede Auswahl, Eckfälle), Footer, Laufzeit-Importe, Aktualisierung der Hilfsmodule (`tests/test_app.py`, `tests/test_footer.py`, `tests/test_runtime_imports.py`, `tests/test_modul_frisch.py`).
 - **Zufall:** `huf_rng.py` ist eine Kopie der Vorlage mit gespeichertem Hash (`tests/test_scenario.py`).

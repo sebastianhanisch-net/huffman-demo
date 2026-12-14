@@ -74,7 +74,8 @@ def test_readme_sample_sentence_matches():
 def test_block_numbers():
     rows = B.block_table(0.1, 14)
     check("R₆ = 0,00116, R₇ = 0,00535", f"R₆ = {de(rows[5]['R'], 5)}, R₇ = {de(rows[6]['R'], 5)}")
-    check("Anstiege bei k = 6, 7, 9, 12, 13 (k ≤ 14)", "Anstiege bei k = " + ", ".join(str(x) for x in B.rises(rows)) + " (k ≤ 14)")
+    check("Anstiege beim Übergang k → k + 1 für k = 6, 7, 9, 12, 13 (k + 1 ≤ 14)",
+          "Anstiege beim Übergang k → k + 1 für k = " + ", ".join(str(x) for x in B.rises(rows)) + " (k + 1 ≤ 14)")
     rare = B.block_table(0.0001, 2)
     check("R₁ = 0,99853, R₂ = 0,49868", f"R₁ = {de(rare[0]['R'], 5)}, R₂ = {de(rare[1]['R'], 5)}")
 
@@ -106,7 +107,7 @@ def _trio(summ, se=False):
 def test_rules_zipf_one_random_n63():
     res, s = _cell("Zipf s = 1", "zufällig", 63)
     assert res.draws == 200
-    check("(Mehraufwand gegen das Optimum 3,656 Knoten)", f"(Mehraufwand gegen das Optimum {de(sum(res.opt) / res.draws, 3)} Knoten)")
+    check("(Mehraufwand gegen das Optimum, das im Mittel 3,656 Knoten kostet)", f"(Mehraufwand gegen das Optimum, das im Mittel {de(sum(res.opt) / res.draws, 3)} Knoten kostet)")
     check("voll +38,5 % (± 0,6), gewicht +16,2 % (± 0,5), gierig +10,6 % (± 0,4)", _trio(s, se=True))
     g = s["gierig_vor_gewicht"]
     check("gierig billiger als gewicht in 70,5 % der Ziehungen, Abstand 5,6 ± 0,7 Prozentpunkte",
@@ -130,8 +131,8 @@ def test_rules_zipf_two_random_n255():
 def test_rules_dirichlet_n255():
     res, s = _cell("Dirichlet (zufällig)", "zufällig", 255)
     assert res.draws == 60
-    check("voll +16,5 %, gewicht +9,9 %, gierig +24,2 % (gierig billiger als gewicht in 5,0 %)",
-          _trio(s) + f" (gierig billiger als gewicht in {de(100 * s['gierig_vor_gewicht']['share'], 1)} %)")
+    check("voll +16,5 %, gewicht +9,9 %, gierig +24,2 % (gierig billiger als gewicht in 5,0 % der Ziehungen)",
+          _trio(s) + f" (gierig billiger als gewicht in {de(100 * s['gierig_vor_gewicht']['share'], 1)} % der Ziehungen)")
 
 
 def test_rules_uniform_n63_all_zero():
@@ -177,7 +178,8 @@ def test_preset_help_statements_hold_in_their_cells():
     """Aussagen der Preset-Hilfen (huf_constants.PRESET_HELP), die eine Messung behaupten."""
     _res, s = _cell("Dirichlet (zufällig)", "zufällig", 127)                       # Preset „Zufällige Gewichte (Dirichlet)“
     assert s["gewicht"]["mean"] < s["voll"]["mean"] and s["gewicht"]["mean"] < s["gierig"]["mean"]
-    _res, s = _cell("Zipf s = 1", "absteigend", 255)                                # Preset „Zipf absteigend (gierig-Falle)“
+    assert "bei Dirichlet-Gewichten liegt „gewicht“ bei n = 127, 255 und 1023 vor „voll“ und „gierig“" in README       # n = 255, 1023: Tabellenzeilen oben
+    _res, s = _cell("Zipf s = 1", "absteigend", 255)                               # Preset „Zipf absteigend (gierig-Falle)“
     assert s["gierig"]["mean"] > 6.0 and s["gewicht"]["mean"] < 0.01
     _res, s = _cell("Zipf s = 3", "absteigend", 63)                                 # Preset „Sehr schiefe Gewichte“
     assert s["gewicht"]["mean"] < 0.01

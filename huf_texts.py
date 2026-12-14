@@ -4,13 +4,13 @@ Der Abschnitt „Annahmen, Grenzen und bekannte Probleme“ steht wörtlich auch
 INTRO_MARKDOWN = """
 Zwei Fragen mit denselben Zahlen. Wie kurz wird ein **Präfixcode** für eine Quelle mit bekannten Symbolwahrscheinlichkeiten, und wie billig ein **binärer Suchbaum** für Schlüssel
 mit bekannten Zugriffshäufigkeiten? Für Codes zieht die **Entropie** H die Grenze: der **Huffman-Code** liegt höchstens 1 Bit je Symbol darüber. Für Suchbäume gilt sie so nicht,
-weil dort in **besuchten Knoten** statt in Bit gezählt wird; gesichert ist nur die Untergrenze H/log₂3 (eigene Herleitung). Fünf Experimente messen das, und kaum eine einfache
-Regel zum Bau eines Suchbaums ist überall gut.
+weil dort in **besuchten Knoten** statt in Bit gezählt wird; als Untergrenze nutzt die Demo H/log₂3 (eigene Herleitung, nicht am Lehrbuch geprüft). Fünf Experimente messen das; in den
+gemessenen Fällen war keine der drei einfachen Regeln zum Bau eines Suchbaums bei jeder Anordnung gut, bei gleichverteilten Gewichten und n = 63 sind alle drei optimal.
 
 **Anwendungsbeispiel (alle Daten erfunden):** Ein Lager kennt, wie oft jeder Artikel gebucht wird. Der Huffman-Code kodiert die Artikelnummern mit möglichst wenigen Bit; ein Suchbaum
 findet eine Artikelnummer mit möglichst wenigen Vergleichsschritten. Die Demo ist eine Rechenübung, keine Beratung.
 
-Weiter unten: **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und **📐 Mathematische Formulierung**.
+Eine Kurzfassung ohne Formeln öffnet „💬 In einfachen Worten“. Weiter unten: **🚧 Wo die Annahmen enden**, **⚠️ Annahmen, Grenzen und bekannte Probleme** und **📐 Mathematische Formulierung**.
 """
 
 HOW_MARKDOWN = """
@@ -65,4 +65,9 @@ kleinster erwarteter Zahl besuchter Knoten (Knuth).
 | $d_i$ | Tiefe von Schlüssel $i$ im Suchbaum (Wurzel = 1), gleich der Zahl besuchter Knoten |
 | $e[i,j]$ | Kosten des besten Suchbaums auf den Schlüsseln $i..j$ |
 | $\\mathrm{root}[i,j]$ | beste Wurzel auf $i..j$ |
+| $m$, $n$ | Zahl der Symbole des Codes; Zahl der Schlüssel des Suchbaums |
+| $H(q)$ | Entropie eines Symbols mit den Wahrscheinlichkeiten $q$ und $1-q$, in Bit |
+| $r$ | Kandidat für die Wurzel eines Teilintervalls |
+| $c[i,j]$, $w_t$, $s$ | Kosten des besten alphabetischen Baums auf den Blättern $i..j$; Gewicht von Blatt $t$; Trennstelle zwischen $s$ und $s+1$ |
+| $u$ | Länge eines Teilintervalls der Schlüssel (in der Schranke der Kandidatenwurzeln) |
 """
