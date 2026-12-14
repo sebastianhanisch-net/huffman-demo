@@ -1,0 +1,290 @@
+{
+ "e3_n1023": [
+  {
+   "verteilung": "Zipf s = 1",
+   "anordnung": "absteigend",
+   "n": 1023,
+   "draws": 1,
+   "seed": 8002,
+   "opt": 6.761391863655438,
+   "H": 7.5097599720502695,
+   "rules": {
+    "voll": {
+     "mean": 0.35846854581721754,
+     "se": 0.0,
+     "median": 0.35846854581721754
+    },
+    "gewicht": {
+     "mean": 0.007828407473024535,
+     "se": 0.0,
+     "median": 0.007828407473024535
+    },
+    "gierig": {
+     "mean": 19.15133142807595,
+     "se": 0.0,
+     "median": 19.15133142807595
+    }
+   },
+   "gierig_vor_gewicht": 0.0
+  },
+  {
+   "verteilung": "Zipf s = 1",
+   "anordnung": "zufällig",
+   "n": 1023,
+   "draws": 10,
+   "seed": 8002,
+   "opt": 5.726100810086312,
+   "H": 7.509759972050269,
+   "rules": {
+    "voll": {
+     "mean": 0.5853081741291268,
+     "se": 0.014737125933017865,
+     "median": 0.568849299068547
+    },
+    "gewicht": {
+     "mean": 0.19387653208782732,
+     "se": 0.013289826635277474,
+     "median": 0.18903494841295057
+    },
+    "gierig": {
+     "mean": 0.1582144264998477,
+     "se": 0.015482470241788565,
+     "median": 0.14427983843100595
+    }
+   },
+   "gierig_vor_gewicht": 0.8
+  },
+  {
+   "verteilung": "Zipf s = 2",
+   "anordnung": "zufällig",
+   "n": 1023,
+   "draws": 10,
+   "seed": 8002,
+   "opt": 1.876672862647465,
+   "H": 2.3491093332178465,
+   "rules": {
+    "voll": {
+     "mean": 4.010817145901103,
+     "se": 0.10907767394612528,
+     "median": 3.9867286322224924
+    },
+    "gewicht": {
+     "mean": 0.2728341247458784,
+     "se": 0.059324218967747235,
+     "median": 0.18102409470078568
+    },
+    "gierig": {
+     "mean": 0.010739439856495132,
+     "se": 0.0030676763730855625,
+     "median": 0.007441897717808187
+    }
+   },
+   "gierig_vor_gewicht": 1.0
+  },
+  {
+   "verteilung": "Dirichlet (zufällig)",
+   "anordnung": "zufällig",
+   "n": 1023,
+   "draws": 10,
+   "seed": 8002,
+   "opt": 7.9399777462614285,
+   "H": 9.39009681236312,
+   "rules": {
+    "voll": {
+     "mean": 0.13664210489424322,
+     "se": 0.0021705555285295077,
+     "median": 0.13694954286745187
+    },
+    "gewicht": {
+     "mean": 0.07844890433374255,
+     "se": 0.0016618434249156867,
+     "median": 0.08009896246857878
+    },
+    "gierig": {
+     "mean": 0.2535691927612146,
+     "se": 0.022345769617148195,
+     "median": 0.23620623096325466
+    }
+   },
+   "gierig_vor_gewicht": 0.0
+  }
+ ],
+ "ordnung": [
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "absteigend",
+   "draws": 1,
+   "huffman": 3.43317112370355,
+   "alphabetisch": 3.433171123703551,
+   "price": 1.3322676295501878e-15,
+   "se": 0.0,
+   "share_zero": 1.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "aufsteigend",
+   "draws": 1,
+   "huffman": 3.4331711237035503,
+   "alphabetisch": 3.4331711237035503,
+   "price": 0.0,
+   "se": 0.0,
+   "share_zero": 1.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "berg",
+   "draws": 1,
+   "huffman": 3.4331711237035503,
+   "alphabetisch": 3.467368941199454,
+   "price": 0.03419781749590367,
+   "se": 0.0,
+   "share_zero": 0.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "wechsel",
+   "draws": 1,
+   "huffman": 3.4331711237035503,
+   "alphabetisch": 3.6180605517863507,
+   "price": 0.1848894280828004,
+   "se": 0.0,
+   "share_zero": 0.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "zufällig",
+   "draws": 300,
+   "huffman": 3.4331711237035507,
+   "alphabetisch": 3.544828621018412,
+   "price": 0.11165749731486123,
+   "se": 0.003953794878668188,
+   "share_zero": 0.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Zipf s = 2",
+   "anordnung": "zufällig",
+   "draws": 300,
+   "huffman": 2.0166998111297483,
+   "alphabetisch": 2.5602819525044653,
+   "price": 0.543582141374717,
+   "se": 0.010365718025316967,
+   "share_zero": 0.0
+  },
+  {
+   "n": 16,
+   "verteilung": "Dirichlet (zufällig)",
+   "anordnung": "zufällig",
+   "draws": 300,
+   "huffman": 3.4752089784606346,
+   "alphabetisch": 3.632137265297734,
+   "price": 0.15692828683709972,
+   "se": 0.004631061563484218,
+   "share_zero": 0.0
+  },
+  {
+   "n": 16,
+   "verteilung": "gleichverteilt",
+   "anordnung": "absteigend",
+   "draws": 1,
+   "huffman": 4.0,
+   "alphabetisch": 4.0,
+   "price": 0.0,
+   "se": 0.0,
+   "share_zero": 1.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "absteigend",
+   "draws": 1,
+   "huffman": 4.892758504766357,
+   "alphabetisch": 4.892758504766355,
+   "price": -2.6645352591003757e-15,
+   "se": 0.0,
+   "share_zero": 1.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "aufsteigend",
+   "draws": 1,
+   "huffman": 4.892758504766359,
+   "alphabetisch": 4.892758504766358,
+   "price": -8.881784197001252e-16,
+   "se": 0.0,
+   "share_zero": 1.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "berg",
+   "draws": 1,
+   "huffman": 4.892758504766358,
+   "alphabetisch": 4.927450266728982,
+   "price": 0.034691761962624135,
+   "se": 0.0,
+   "share_zero": 0.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "wechsel",
+   "draws": 1,
+   "huffman": 4.892758504766356,
+   "alphabetisch": 5.223953082717598,
+   "price": 0.3311945779512415,
+   "se": 0.0,
+   "share_zero": 0.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 1",
+   "anordnung": "zufällig",
+   "draws": 100,
+   "huffman": 4.892758504766358,
+   "alphabetisch": 5.0131813490136645,
+   "price": 0.12042284424730607,
+   "se": 0.00467932085817228,
+   "share_zero": 0.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Zipf s = 2",
+   "anordnung": "zufällig",
+   "draws": 100,
+   "huffman": 2.2805445771056925,
+   "alphabetisch": 2.89853006106025,
+   "price": 0.6179854839545569,
+   "se": 0.012989041562023379,
+   "share_zero": 0.0
+  },
+  {
+   "n": 64,
+   "verteilung": "Dirichlet (zufällig)",
+   "anordnung": "zufällig",
+   "draws": 100,
+   "huffman": 5.437293033255284,
+   "alphabetisch": 5.571753154733016,
+   "price": 0.13446012147773032,
+   "se": 0.00334690037380685,
+   "share_zero": 0.0
+  },
+  {
+   "n": 64,
+   "verteilung": "gleichverteilt",
+   "anordnung": "absteigend",
+   "draws": 1,
+   "huffman": 6.0,
+   "alphabetisch": 6.0,
+   "price": 0.0,
+   "se": 0.0,
+   "share_zero": 1.0
+  }
+ ]
+}
